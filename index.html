@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empire Forge — Idle Empire Building Game</title>
+  <meta name="description" content="Empire Forge is a free idle clicker game: tap the forge, build your kingdom, unlock upgrades and ascend to become an immortal ruler. Play in your browser — no install needed.">
+  <meta name="keywords" content="idle game, clicker game, incremental, empire, browser game, free">
+  <meta property="og:title" content="Empire Forge — Idle Empire Building Game">
+  <meta property="og:description" content="Build an empire with your own two hands. Free idle clicker game in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0712">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%E2%9A%92%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════ TOP BAR ═══════════ -->
+    <header id="topbar">
+      <div class="brand">⚒️ <span id="brand-name">Empire Forge</span></div>
+      <div class="stats">
+        <div class="stat" title="Gold"><span class="stat-icon">💰</span><span id="stat-gold">0</span></div>
+        <div class="stat" title="Gold per second"><span class="stat-icon">⚡</span><span id="stat-cps">0</span><span class="stat-unit">/s</span></div>
+        <div class="stat" title="Click power"><span class="stat-icon">👆</span><span id="stat-click">+1</span></div>
+        <div class="stat" title="Ascension points"><span class="stat-icon">✨</span><span id="stat-asc">0</span></div>
+      </div>
+    </header>
+
+    <!-- ═══════════ ASCENSION PROGRESS ═══════════ -->
+    <div id="asc-bar-wrap">
+      <div id="asc-bar"><span id="asc-bar-label"></span></div>
+    </div>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main id="main">
+      <!-- Clicker panel -->
+      <section id="clicker-panel">
+        <div id="clicker-title">Forge Gold</div>
+        <div id="clicker-subtitle">Tap the forge to earn gold</div>
+        <div id="clicker-zone">
+          <button id="forge-btn" aria-label="Forge gold">⚒️</button>
+          <div id="clicker-glint"></div>
+        </div>
+        <div id="clicker-info">
+          <div class="cinfo"><span>👆</span><span id="cinfo-click">+1</span><span>per click</span></div>
+          <div class="cinfo"><span>⚡</span><span id="cinfo-cps">0</span><span>per second</span></div>
+        </div>
+        <button id="ascend-btn" class="hidden">✨ <span id="ascend-label"></span></button>
+      </section>
+
+      <!-- Shop panel -->
+      <section id="shop-panel">
+        <nav id="tabs">
+          <button class="tab active" data-tab="buildings"><span class="tab-icon">🏗️</span><span class="tab-label">Buildings</span></button>
+          <button class="tab" data-tab="upgrades"><span class="tab-icon">⬆️</span><span class="tab-label">Upgrades</span></button>
+          <button class="tab" data-tab="achievements"><span class="tab-icon">🏆</span><span class="tab-label">Achievements</span><span id="ach-badge" class="badge hidden">0</span></button>
+          <button class="tab" data-tab="settings"><span class="tab-icon">⚙️</span><span class="tab-label">Settings</span></button>
+        </nav>
+
+        <div id="buy-mode">
+          <button id="buy-1" class="buy-mode-btn active" data-mode="1">×1</button>
+          <button id="buy-10" class="buy-mode-btn" data-mode="10">×10</button>
+          <button id="buy-max" class="buy-mode-btn" data-mode="max">MAX</button>
+        </div>
+
+        <div class="tab-content active" id="tab-buildings">
+          <div class="tab-hint" id="buildings-hint"></div>
+          <div id="buildings-list" class="shop-list"></div>
+        </div>
+
+        <div class="tab-content" id="tab-upgrades">
+          <div class="tab-hint" id="upgrades-hint"></div>
+          <div id="upgrades-list" class="shop-list"></div>
+        </div>
+
+        <div class="tab-content" id="tab-achievements">
+          <div class="tab-hint" id="achievements-hint"></div>
+          <div id="achievements-list" class="ach-grid"></div>
+        </div>
+
+        <div class="tab-content" id="tab-settings">
+          <div class="tab-hint" id="settings-hint"></div>
+          <div id="settings-panel"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer id="footer">
+      <!--
+        ███████ AD SLOT ███████
+        Monetization placeholder — replace with your Google AdSense unit.
+        Full step-by-step: see README.md ("How to make money").
+        Example (after you have an AdSense account):
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      <div id="ad-slot" class="ad-slot" title="Advertisement placeholder">
+        <span id="ad-placeholder-text">Advertisement</span>
+      </div>
+      <div id="footer-links">
+        <a id="support-link" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener">☕ Support the game</a>
+        <span id="footer-credit">Made with ⚒️ — <span id="footer-year"></span></span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Generic modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-card">
+      <div id="modal-title"></div>
+      <div id="modal-body"></div>
+      <div id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
